@@ -1,2 +1,5 @@
-// Solo URL y clave pública publishable/anon de Supabase. Nunca service_role.
-window.HUMANS_CONFIG = { url: '', key: '' };
+
+window.HUMANS_CONFIG = {
+  url: "https://lmazgclsewcaadqzofmn.supabase.co",
+  key: "sb_publishable_CO76ZyIZNnY17hLLA_Idtg_aVG-_PH6"
+};
