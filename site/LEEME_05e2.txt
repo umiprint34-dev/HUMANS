@@ -1,0 +1,4 @@
+HUMANS 0.5e.2 — Identidad visual
+Base: 0.5e.1. Reemplazar app.js, style.css e index.html en la carpeta site de GitHub. No subir este LEEME. No modificar config.js ni Supabase. Conservar imágenes originales y audio. Confirmar despliegue y Ctrl+F5; pie de página v0.5e.2.
+Inicio centrado, QR debajo de tarjetas, emblema original con animación de respiración y luces secuenciales. Botones turquesa/violeta, luces de fondo al 70% de la intensidad anterior y paneles más opacos. Movimiento reducido respetado.
+Pruebas locales de inicio; falta confirmar perfil autenticado y multimedia con Supabase real. Si hay problemas, revertir los tres archivos a 0.5e.1.
