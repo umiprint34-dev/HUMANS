@@ -161,3 +161,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .light-particle-15{left:79%;top:77%;width:4px;height:4px;animation-delay:-7s;animation-duration:9s;background:#d6bcff;box-shadow:0 0 12px 4px #a775ff99;}
 .light-particle-16{left:20%;top:8%;width:5px;height:5px;animation-delay:-0s;animation-duration:10s;}
 .light-particle-17{left:57%;top:31%;width:6px;height:6px;animation-delay:-1s;animation-duration:11s;background:#d6bcff;box-shadow:0 0 12px 4px #a775ff99;}
+/* 0.5e.7 — landing responsive: exact placement of language picker */
+.landing-brand{font-size:24px;font-weight:800;letter-spacing:.22em;line-height:1.25;margin:0 auto 18px;color:var(--ink)}
+.landing-brand small{display:block;font-size:11px;letter-spacing:.13em;color:var(--purple)}
+body.landing-page header{display:flex;align-items:center;gap:14px;padding:12px max(2vw,16px);flex-wrap:wrap;justify-content:flex-end}
+body.landing-page header .brand{display:none}body.landing-page header .language-picker{margin:0 auto 0 0;gap:8px;direction:ltr}body.landing-page header .language-picker label{margin:0}body.landing-page header .language-picker select{max-width:160px;min-width:130px;font-size:14px}
+body.landing-page header nav{flex:1}body.landing-page main{padding-top:28px}
+.landing .landing-copy .actions{margin-bottom:4px}.landing .brand-emblem{width:min(100%,390px)}
+.profile-country{font-size:15px;margin:0 0 4px}.profile-country+p{margin-top:4px}
+@media(max-width:760px){body.landing-page header{position:relative;display:flex;justify-content:center;gap:10px;padding:14px 12px}body.landing-page header .brand{display:block;flex-basis:100%;text-align:center;margin:0 0 2px;padding-inline:0;font-size:15px}body.landing-page header .language-picker{position:absolute;right:8px;top:5px;margin:0;gap:3px}body.landing-page header .language-picker select{min-width:0;width:96px;max-width:27vw;font-size:12px;padding:8px 5px}body.landing-page header .language-picker label{font-size:10px}body.landing-page header .brand{font-size:clamp(12px,3.4vw,16px);letter-spacing:.18em}body.landing-page header .brand small{font-size:8px;letter-spacing:.08em}body.landing-page header .brand{transform:translateX(-14px)}body.landing-page header nav{flex-basis:100%;justify-content:center}body.landing-page .landing-brand{display:none}body.landing-page main{padding-top:36px} .landing .brand-emblem{width:min(100%,350px)}}
+@media(max-width:360px){body.landing-page header .brand{padding-right:65px;transform:none}body.landing-page header .language-picker label{display:none}}
