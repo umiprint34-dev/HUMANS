@@ -113,3 +113,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:760px){.landing .landing-features{grid-template-columns:1fr;max-width:480px}.landing .brand-emblem{max-width:350px}.landing .landing-features .card{min-height:105px}}
 @media(max-width:360px){.post-toolbar .media-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.landing .emblem-motion,.landing .petal-light,.landing .eye-light{animation:none!important;transform:none!important}.landing .petal-light{opacity:0}}
+
+
+/* 0.5e.4 — huella interior ampliada y animada */
+.home-right{align-items:center}
+.home-identity{width:100%;max-width:420px;margin-inline:auto}
+#home-identity-flower{width:min(100%,360px);margin:8px auto 14px;position:relative}
+.home-identity .flower{width:min(100%,360px);height:auto;max-width:none;aspect-ratio:1;display:block;margin:0 auto;position:relative;z-index:1;filter:drop-shadow(0 0 10px #a775ff55)}
+.emblem-motion-interior{position:relative;width:100%;display:block;animation:emblem-float-053 4.8s ease-in-out infinite;filter:drop-shadow(0 0 10px #a775ff55)}
+.emblem-lights-interior{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen}
+.emblem-lights-interior .petal-light{width:25%;height:25%;background:radial-gradient(circle,#fff9 0%,#bca5ff88 25%,transparent 68%);animation:petal-pulse-053 8s linear infinite}
+.emblem-lights-interior .eye-light{left:50%;top:50%;width:30%;height:30%;background:radial-gradient(circle,#41eedf77,transparent 68%);animation:eye-pulse 3s ease-in-out infinite}
+.home-identity:hover .emblem-motion-interior{filter:drop-shadow(0 0 22px #41eedf88)}
+@media(max-width:1000px){#home-identity-flower,.home-identity .flower{width:min(100%,320px)}.home-identity{max-width:100%}}
+@media(max-width:650px){#home-identity-flower,.home-identity .flower{width:min(100%,260px)}}
+
+/* 0.5e.5 — comentarios */
+.post-comments{margin:16px 0;padding:12px 0;border-top:1px solid #a775ff44;min-width:0}.post-comments h4{margin:0 0 8px;color:#a7f2ed;font-size:14px}.comment-list{display:grid;gap:8px}.comment-entry{display:flex;gap:9px;align-items:flex-start;min-width:0}.comment-avatar{flex:0 0 40px;width:40px}.comment-avatar .flower{width:40px;height:40px;filter:none;margin:0}.comment-content{flex:1;min-width:0;background:#191d34;padding:9px 12px;border:1px solid #a775ff33;border-radius:12px}.comment-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.comment-meta strong{color:#d4c1ff;font-size:13px}.comment-meta small{font-size:11px;color:#c4c4d9}.comment-content p{font-size:14px;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.comment-tools,.comment-actions,.comment-controls,.comment-emojis{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.comment-tools button,.comment-controls button,.comment-emojis button,.comment-actions button{font-size:12px;padding:5px 9px}.comment-controls{margin:8px 0}.post-comments form{display:grid;gap:6px;max-width:none;padding:0;border:0}.comment-label{margin:0;color:#e7e5f0;font-size:13px}.post-comments textarea{display:block;margin-top:4px;min-height:52px;font-size:14px}.post-comments textarea:focus{border-color:#41eedf;box-shadow:0 0 10px #41eedf44}.comment-status{font-size:12px;color:#ffd3c8!important;margin:4px 0}.post-comments [hidden]{display:none!important}.comment-edit-form{margin-top:8px}#comment-alert-button{font-size:13px;padding:8px 10px}#comment-alert-button.has-comments{border-color:#41eedf;box-shadow:0 0 12px #41eedf55}
