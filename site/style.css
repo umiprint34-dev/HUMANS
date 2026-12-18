@@ -448,3 +448,21 @@ body.landing-page header nav{flex:1}body.landing-page main{padding-top:28px}
 
 /* Auth safety widgets */
 .auth-captcha{display:grid;gap:5px;max-width:100%;min-width:0;margin:14px 0 8px}.captcha-mount{min-width:0;max-width:100%}.auth-captcha small{font-size:.8rem}.auth-captcha .captcha-retry{justify-self:start;font-size:.85rem}.auth-captcha [hidden]{display:none!important}
+
+/* 0.7.2 — Unread contact: persistent gentle pulse, even with audio disabled. */
+.home-chat button[data-talk].has-unread {
+ display:flex; align-items:center; justify-content:space-between; gap:8px;
+ color:#e5fffc; font-weight:700; border-color:#41eedf!important;
+ background:#1a3b46; box-shadow:0 0 9px #41eedf66;
+ animation:contact-unread-glow 2s ease-in-out infinite;
+}
+.home-chat button[data-talk] .unread {flex:none; margin-inline-start:auto}
+@keyframes contact-unread-glow {
+ 0%,100% {background-color:#19313e;box-shadow:0 0 5px #41eedf55}
+ 50% {background-color:#28545d;box-shadow:0 0 15px #41eedfaa}
+}
+@media(prefers-reduced-motion:reduce) {
+ .home-chat button[data-talk].has-unread {animation:none}
+}
+
+.discovery-note{font-size:.9rem;line-height:1.5;color:var(--muted);margin:12px 0 6px}

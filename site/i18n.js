@@ -33,3 +33,33 @@ Object.assign(dictionaries.en,{"Crear cuenta": "Create account", "Versión BETA"
 for(const [lang,words] of Object.entries({"pt": ["Criar conta", "Versão BETA", "Repetir senha", "Declaro que tenho 18 anos ou mais.", "Li e aceito as condições de convivência e privacidade da HUMANS."], "fr": ["Créer un compte", "Version BÊTA", "Répéter le mot de passe", "Je déclare avoir 18 ans ou plus.", "J’ai lu et j’accepte les conditions de vie communautaire et de confidentialité de HUMANS."], "it": ["Crea account", "Versione BETA", "Ripeti password", "Dichiaro di avere almeno 18 anni.", "Ho letto e accetto le condizioni di convivenza e privacy di HUMANS."], "de": ["Konto erstellen", "BETA-Version", "Passwort wiederholen", "Ich erkläre, dass ich mindestens 18 Jahre alt bin.", "Ich habe die Gemeinschafts- und Datenschutzbedingungen von HUMANS gelesen und akzeptiere sie."], "zh": ["创建账号", "测试版", "再次输入密码", "我声明我已年满18岁。", "我已阅读并接受 HUMANS 的社区和隐私条款。"], "ja": ["アカウント作成", "ベータ版", "パスワードを再入力", "18歳以上であることを申告します。", "HUMANS のコミュニティおよびプライバシー条件を読み、同意します。"], "ko": ["계정 만들기", "베타 버전", "비밀번호 다시 입력", "만 18세 이상임을 선언합니다.", "HUMANS의 커뮤니티 및 개인정보 보호 조건을 읽고 동의합니다."], "hi": ["खाता बनाएँ", "बीटा संस्करण", "पासवर्ड दोहराएँ", "मैं घोषित करता/करती हूँ कि मेरी आयु 18 वर्ष या अधिक है।", "मैंने HUMANS के सामुदायिक और गोपनीयता नियम पढ़े हैं और स्वीकार करता/करती हूँ।"], "ar": ["إنشاء حساب", "نسخة تجريبية", "إعادة إدخال كلمة المرور", "أقر بأن عمري 18 عامًا أو أكثر.", "قرأت شروط مجتمع HUMANS والخصوصية وأوافق عليها."], "ru": ["Создать аккаунт", "Бета-версия", "Повторить пароль", "Я подтверждаю, что мне 18 лет или больше.", "Я прочитал(а) и принимаю правила сообщества и конфиденциальности HUMANS."], "nl": ["Account maken", "Bètaversie", "Wachtwoord herhalen", "Ik verklaar dat ik 18 jaar of ouder ben.", "Ik heb de community- en privacyvoorwaarden van HUMANS gelezen en accepteer ze."], "tr": ["Hesap oluştur", "BETA sürümü", "Şifreyi tekrar gir", "18 yaşında veya daha büyük olduğumu beyan ederim.", "HUMANS topluluk ve gizlilik koşullarını okudum ve kabul ediyorum."], "id": ["Buat akun", "Versi BETA", "Ulangi kata sandi", "Saya menyatakan berusia 18 tahun atau lebih.", "Saya telah membaca dan menyetujui ketentuan komunitas dan privasi HUMANS."]}))Object.assign(dictionaries[lang],Object.fromEntries(["Crear cuenta", "Versión BETA", "Repetir contraseña", "Declaro que tengo 18 años o más.", "He leído y acepto las condiciones de convivencia y privacidad de HUMANS."].map((k,i)=>[k,words[i]])));
 
 Object.assign(dictionaries.en,{"Cargando verificación…": "Loading verification…", "No se pudo cargar la verificación.": "Could not load verification.", "Completá la verificación de seguridad.": "Complete the security verification.", "Verificación completada.": "Verification complete.", "Verificación caducada. Volvé a verificar.": "Verification expired. Please verify again.", "Reintentar verificación": "Retry verification", "Esperá a que termine la solicitud.": "Wait for the request to finish."});
+
+// 0.7.2 — accessible unread counter (English fallback).
+dictionaries.en['Mensajes sin leer']='Unread messages';
+
+Object.assign(dictionaries.en,{
+ 'Esperá a que se prepare la imagen o elegí otra.':'Wait for the image to be prepared or choose another.',
+ 'Tu espacio aparecerá en Buscar humanos, para que otros miembros puedan encontrarte y conectar contigo.':'Your space will appear in Find humans, so other members can find and connect with you.',
+ 'Guardar y publicar mi espacio':'Save and publish my space',
+ 'Versión piloto para mayores de 18 años. Al crear tu espacio, los datos de perfil que compartas y tus afinidades serán visibles para otros miembros en Buscar humanos. Tu correo y contraseña no se muestran en tu perfil. No compartas domicilios, contraseñas, datos financieros ni información íntima. En esta versión piloto, las imágenes de portada solo pueden consultarse desde la cuenta de su propietario. El chat tiene control de acceso, pero no cifrado de extremo a extremo.':'Pilot version for adults aged 18+. When you create your space, the profile information and interests you share will be visible to other members in Find humans. Your email and password are not displayed in your profile. Do not share home addresses, passwords, financial or intimate information. In this pilot version, cover images are accessible only from their owner’s account. Chat has access controls, but is not end-to-end encrypted.'
+});
+
+// 0.7.4 — Friendly discovery notice in every supported UI language.
+for(const [lang,words] of Object.entries({
+ pt:['Seu espaço aparecerá em Buscar humanos, para que outros membros possam encontrar você e se conectar.','Salvar e publicar meu espaço'],
+ fr:['Votre espace apparaîtra dans Trouver des humains, pour que les autres membres puissent vous trouver et créer des liens avec vous.','Enregistrer et publier mon espace'],
+ it:['Il tuo spazio apparirà in Cerca umani, così gli altri membri potranno trovarti e creare un legame con te.','Salva e pubblica il mio spazio'],
+ de:['Dein Bereich erscheint unter Menschen suchen, damit andere Mitglieder dich finden und mit dir in Kontakt treten können.','Meinen Bereich speichern und veröffentlichen'],
+ zh:['你的空间将出现在“搜索用户”中，方便其他成员找到你并与你建立联系。','保存并发布我的空间'],
+ ja:['あなたのスペースは「ユーザーを探す」に表示され、ほかのメンバーがあなたを見つけてつながることができます。','マイスペースを保存して公開'],
+ ko:['내 공간이 사용자 찾기에 표시되어 다른 회원들이 나를 찾고 연결할 수 있습니다.','내 공간 저장 및 공개'],
+ hi:['आपका स्पेस “लोग खोजें” में दिखाई देगा, ताकि अन्य सदस्य आपको ढूँढ़ सकें और आपसे जुड़ सकें।','मेरा स्पेस सहेजें और प्रकाशित करें'],
+ ar:['ستظهر مساحتك في «البحث عن أشخاص»، ليتمكن الأعضاء الآخرون من العثور عليك والتواصل معك.','حفظ مساحتي ونشرها'],
+ ru:['Ваше пространство появится в разделе «Найти людей», чтобы другие участники могли найти вас и познакомиться с вами.','Сохранить и опубликовать моё пространство'],
+ nl:['Je ruimte verschijnt bij Mensen zoeken, zodat andere leden je kunnen vinden en contact met je kunnen maken.','Mijn ruimte opslaan en publiceren'],
+ tr:['Alanınız İnsanları bul bölümünde görünecek, böylece diğer üyeler sizi bulup sizinle bağlantı kurabilecek.','Alanımı kaydet ve yayımla'],
+ id:['Ruangmu akan muncul di Cari orang, agar anggota lain dapat menemukan dan terhubung denganmu.','Simpan dan publikasikan ruang saya']
+})){
+ dictionaries[lang]['Tu espacio aparecerá en Buscar humanos, para que otros miembros puedan encontrarte y conectar contigo.']=words[0];
+ dictionaries[lang]['Guardar y publicar mi espacio']=words[1];
+}
