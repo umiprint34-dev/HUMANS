@@ -44,12 +44,120 @@ function bindForm(id,fn){const f=$(id);f.addEventListener('submit',async e=>{e.p
 function action(id,fn){$(id).onclick=async()=>{try{await fn()}catch(e){notice(e.message)}}}
 function tags(a=[]){return a.map(x=>`<span class="tag">${E(tr(x))}</span>`).join('')}
 let coverPreviewUrl=null;
-function set(html){document.body.classList.remove("landing-page");document.querySelector("header .language-picker")?.remove();for(const o of commentObservers)o.disconnect();commentObservers.clear();app.querySelectorAll('form').forEach(disposeDraft);app.classList.remove('universe-wide');if(coverPreviewUrl){URL.revokeObjectURL(coverPreviewUrl);coverPreviewUrl=null}app.innerHTML=html}
-function home(){set(`<div class="landing"><div class="hero landing-hero"><div class="landing-copy"><div class="landing-brand" dir="ltr">H U M A N S <small>REDISCOVER HUMAN LOVE</small></div><div class="eyebrow">${E(tr("Comunidad HUMANS"))}</div><h1>${E(tr("Conectá. Compartí. Participá."))}</h1><p>${E(tr("Un espacio para conectar, compartir y construir comunidad."))}</p><div class="actions"><a class="button primary" href="#huella">${E(tr("Descubrí tu huella"))}</a><a class="button" href="#cuenta">${E(tr("Acceso por invitación"))}</a></div></div><div class="center brand-emblem"><div class="emblem-motion"><img src="humans-emblem-transparent.png" alt="Emblema HUMANS: ojo central y ocho pétalos" width="640" height="640"><div class="emblem-lights" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="petal-light petal-${i}"></i>`).join('')}<i class="eye-light"></i></div></div></div></div><div class="grid landing-features">${[[tr('PERFILES'),tr('Personalizá tu perfil.')],[tr('MÚSICA'),tr('Compartí tus intereses musicales.')],[tr('BUSCAR HUMANOS'),tr('Encontrá personas con intereses en común.')],[tr('CHAT'),tr('Conversaciones privadas entre conexiones.')],[tr('COMUNIDAD'),tr('Compartí recursos y actividades.')],[tr('CONEXIONES'),tr('Administrá tus contactos.')]].map(([a,b])=>`<article class="card"><h3>${a}</h3><p>${b}</p></article>`).join('')}</div><div class="home-qr"><a href="https://humans-1qy.pages.dev/" aria-label="${E(tr("Abrir HUMANS"))}"><img src="humans-qr.png" alt="Código QR de HUMANS" width="128" height="128"></a><span>${E(tr("Escaneá para acceder desde tu celular."))}<br><small>${E(tr("Beta privada · acceso por invitación"))}</small></span></div></div>`);document.body.classList.add("landing-page");document.querySelector("header").insertAdjacentHTML("afterbegin",languagePicker());}
+function set(html){clearAuthCaptcha();document.body.classList.remove("landing-page");document.querySelector("header .language-picker")?.remove();for(const o of commentObservers)o.disconnect();commentObservers.clear();app.querySelectorAll('form').forEach(disposeDraft);app.classList.remove('universe-wide');if(coverPreviewUrl){URL.revokeObjectURL(coverPreviewUrl);coverPreviewUrl=null}app.innerHTML=html}
+function home(){set(`<div class="landing"><div class="hero landing-hero"><div class="landing-copy"><div class="landing-brand" dir="ltr">H U M A N S <small>REDISCOVER HUMAN LOVE</small></div><div class="eyebrow">${E(tr("Comunidad HUMANS"))}</div><h1>${E(tr("Conectá. Compartí. Participá."))}</h1><p>${E(tr("Un espacio para conectar, compartir y construir comunidad."))}</p><div class="actions"><a class="button primary" href="#huella">${E(tr("Descubrí tu huella"))}</a><a class="button" href="#registro">${E(tr("Crear cuenta"))}</a></div></div><div class="center brand-emblem"><div class="emblem-motion"><img src="humans-emblem-transparent.png" alt="Emblema HUMANS: ojo central y ocho pétalos" width="640" height="640"><div class="emblem-lights" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="petal-light petal-${i}"></i>`).join('')}<i class="eye-light"></i></div></div></div></div><div class="grid landing-features">${[[tr('PERFILES'),tr('Personalizá tu perfil.')],[tr('MÚSICA'),tr('Compartí tus intereses musicales.')],[tr('BUSCAR HUMANOS'),tr('Encontrá personas con intereses en común.')],[tr('CHAT'),tr('Conversaciones privadas entre conexiones.')],[tr('COMUNIDAD'),tr('Compartí recursos y actividades.')],[tr('CONEXIONES'),tr('Administrá tus contactos.')]].map(([a,b])=>`<article class="card"><h3>${a}</h3><p>${b}</p></article>`).join('')}</div><div class="home-qr"><a href="https://humans-1qy.pages.dev/" aria-label="${E(tr("Abrir HUMANS"))}"><img src="humans-qr.png" alt="Código QR de HUMANS" width="128" height="128"></a><span>${E(tr("Escaneá para acceder desde tu celular."))}<br><small>${E(tr("Versión BETA"))}</small></span></div></div>`);document.body.classList.add("landing-page");document.querySelector("header").insertAdjacentHTML("afterbegin",languagePicker());}
 function choice(a=[]){return `<div class="choices">${affinity.map(v=>`<label><input type="checkbox" name="affinity" value="${E(v)}" ${a.includes(v)?'checked':''}> ${E(tr(v))}</label>`).join('')}</div>`}
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function huella(){set(`<h1>${E(tr("Mi HUELLA HUMAN"))}</h1><p>${E(tr("Elegí tus intereses. Elegí hasta ocho afinidades."))}</p><div class="grid"><section class="card"><form id="choices">${choice(affinity.slice(0,4))}</form><div class="actions"><button id="use">${E(tr("Usar en mi espacio"))}</button></div></section><section class="card center"><div id="preview">${flower(affinity.slice(0,4))}</div></section></div>`);let selected=()=>[...new FormData($('#choices')).getAll('affinity')];$('#choices').onchange=e=>{if(selected().length>8){e.target.checked=false;notice('Elegí hasta ocho afinidades.')}$('#preview').innerHTML=flower(selected())};action('#use',()=>{sessionStorage.setItem('humans-draft',JSON.stringify(selected()));location.hash=session?'editar':'cuenta'})}
-function account(){set(`<h1>${E(tr("Conectar"))}</h1>${!ready?localizeMarkup('<p class="banner">El backend todavía no está configurado. La huella pública funciona sin cuenta.</p>'):''}<div class="grid"><section class="card"><h2>${E(tr("Ingresar"))}</h2><form id="login"><label for="email">${E(tr("Correo"))}</label><input id="email" name="email" type="email" required><label for="password">${E(tr("Contraseña"))}</label><input id="password" name="password" type="password" required autocomplete="current-password"><div class="actions"><button type="submit" class="primary">${E(tr("Ingresar"))}</button></div></form><button id="reset">${E(tr("Recuperar contraseña"))}</button></section><section class="card"><h2>${E(tr("Acceso por invitación"))}</h2><p>${E(tr("HUMANS está en beta privada. Si querés participar, contactá al administrador de la comunidad."))}</p></section></div>`);bindForm('#login',async d=>{let s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:Object.fromEntries(d),auth:false});saveSession(s);location.hash='universo'});action('#reset',async()=>{let email=$('#email').value;if(!$('#email').checkValidity()||!email)throw Error('Escribí tu correo primero.');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email},auth:false});notice('Si la cuenta existe, recibirás un correo.')})}
+function registrationPayload(d){
+ const email=String(d.get('email')||'').trim(),password=String(d.get('password')||'');
+ if(!email||password.length<12||new TextEncoder().encode(password).length>72)throw Error(tr('Usá una contraseña de al menos 12 caracteres y hasta 72 bytes.'));
+ if(password!==d.get('repeat'))throw Error(tr('Las contraseñas no coinciden.'));
+ if(!d.has('adult')||!d.has('rules'))throw Error(tr('Confirmá que sos mayor de edad y aceptás las condiciones.'));
+ return {email,password,data:{adult_declared:true,privacy_acknowledged:true}};
+}
+// 0.7.1: public site key only. Supabase validates the per-request token server-side.
+const HUMANS_TURNSTILE_SITEKEY='0x4AAAAAAG1FnY7APDxBLlHC';
+let captchaScriptPromise=null;
+const authCaptchaStates=new Map();
+function loadTurnstile(){
+ if(window.turnstile?.render)return Promise.resolve(window.turnstile);
+ if(captchaScriptPromise)return captchaScriptPromise;
+ captchaScriptPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async=true;
+  let timer=null;
+  const fail=()=>{clearTimeout(timer);script.remove();reject(Error(tr('No se pudo cargar la verificación.')))};
+  script.onload=()=>{clearTimeout(timer);if(window.turnstile?.render)resolve(window.turnstile);else fail()};
+  script.onerror=fail;timer=setTimeout(fail,18000);document.head.append(script);
+ }).catch(e=>{captchaScriptPromise=null;throw e});
+ return captchaScriptPromise;
+}
+function clearAuthCaptcha(){
+ for(const s of authCaptchaStates.values()){
+  s.alive=false;s.token=null;
+  if(s.id!==null){try{window.turnstile?.remove(s.id)}catch{}}
+ }
+ authCaptchaStates.clear();
+}
+function captchaStatus(s,label,retry=false){
+ if(!s.alive||!s.form.isConnected)return;
+ s.status.textContent=tr(label);s.retry.hidden=!retry;
+}
+async function renderAuthCaptcha(s){
+ if(!s.alive||s.loading||s.busy)return;
+ s.loading=true;s.token=null;captchaStatus(s,'Cargando verificación…');
+ try{
+  const ts=await loadTurnstile();
+  if(!s.alive||!s.form.isConnected)return;
+  if(s.id!==null){ts.remove(s.id);s.id=null}
+  s.mount.replaceChildren();
+  s.id=ts.render(s.mount,{
+   sitekey:HUMANS_TURNSTILE_SITEKEY,theme:'dark',size:s.mount.clientWidth<300?'compact':'flexible',
+   'response-field':false,'refresh-expired':'auto',
+   callback:token=>{if(!s.alive)return;s.token=token;captchaStatus(s,'Verificación completada.')},
+   'expired-callback':()=>{s.token=null;captchaStatus(s,'Verificación caducada. Volvé a verificar.',true)},
+   'timeout-callback':()=>{s.token=null;captchaStatus(s,'Verificación caducada. Volvé a verificar.',true)},
+   'error-callback':()=>{s.token=null;captchaStatus(s,'No se pudo cargar la verificación.',true);return true}
+  });
+  if(!s.token)captchaStatus(s,'Completá la verificación de seguridad.');
+ }catch(e){captchaStatus(s,'No se pudo cargar la verificación.',true)}
+ finally{s.loading=false}
+}
+function attachAuthCaptcha(form){
+ const host=form.querySelector('[data-captcha]');
+ const s={form,alive:true,id:null,token:null,busy:false,loading:false};
+ host.innerHTML=`<div class="captcha-mount"></div><small role="status" aria-live="polite"></small><button type="button" class="captcha-retry" hidden>${E(tr('Reintentar verificación'))}</button>`;
+ s.mount=host.querySelector('.captcha-mount');s.status=host.querySelector('small');s.retry=host.querySelector('button');
+ s.retry.onclick=()=>void renderAuthCaptcha(s);authCaptchaStates.set(form,s);void renderAuthCaptcha(s);
+}
+async function protectedAuth(form,body,request){
+ const s=authCaptchaStates.get(form);
+ if(!s?.alive||s.busy)throw Error(tr('Esperá a que termine la solicitud.'));
+ if(!s.token){s.retry.hidden=false;throw Error(tr('Completá la verificación de seguridad.'))}
+ const token=s.token;s.token=null;s.busy=true;
+ const controls=Array.from(form.querySelectorAll('button'),b=>[b,b.disabled]);
+ for(const [b] of controls)b.disabled=true;
+ // Auth REST expects gotrue_meta_security.captcha_token on login, signup and recover.
+ try{return await request({...body,gotrue_meta_security:{captcha_token:token}})}
+ finally{
+  s.busy=false;
+  for(const [b,disabled] of controls)b.disabled=disabled;
+  if(s.alive&&form.isConnected){
+   s.token=null;captchaStatus(s,'Completá la verificación de seguridad.');
+   try{if(s.id!==null)window.turnstile.reset(s.id);else void renderAuthCaptcha(s)}
+   catch{void renderAuthCaptcha(s)}
+  }
+ }
+}
+function account(registerFirst=false){
+ const login=`<section class="card"><h2>${E(tr("Ingresar"))}</h2><form id="login"><label for="email">${E(tr("Correo"))}</label><input id="email" name="email" type="email" required autocomplete="username"><label for="password">${E(tr("Contraseña"))}</label><input id="password" name="password" type="password" required autocomplete="current-password"><div class="auth-captcha" data-captcha></div><div class="actions"><button type="submit" class="primary">${E(tr("Ingresar"))}</button></div><button type="button" id="reset">${E(tr("Recuperar contraseña"))}</button></form></section>`;
+ const register=`<section class="card" id="register-card"><h2>${E(tr("Crear cuenta"))}</h2><form id="register"><label for="reg-email">${E(tr("Correo"))}</label><input id="reg-email" name="email" type="email" required maxlength="254" autocomplete="email"><label for="reg-password">${E(tr("Contraseña"))}</label><input id="reg-password" name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"><small>${E(tr("Usá al menos 12 caracteres."))}</small><label for="reg-repeat">${E(tr("Repetir contraseña"))}</label><input id="reg-repeat" name="repeat" type="password" required minlength="12" maxlength="72" autocomplete="new-password"><label class="register-check"><input type="checkbox" name="adult" required> <span>${E(tr("Declaro que tengo 18 años o más."))}</span></label><label class="register-check"><input type="checkbox" name="rules" required> <span>${E(tr("He leído y acepto las condiciones de convivencia y privacidad de HUMANS."))}</span></label><a href="#privacidad" target="_blank" rel="noopener">${E(tr("Privacidad y convivencia"))}</a><div class="auth-captcha" data-captcha></div><div class="actions"><button type="submit" class="primary">${E(tr("Crear cuenta"))}</button></div><p id="registration-status" role="status" aria-live="polite"></p></form></section>`;
+ set(`<h1>${E(tr(registerFirst?'Crear cuenta':'Ingresar'))}</h1>${!ready?localizeMarkup('<p class="banner">El backend todavía no está configurado. La huella pública funciona sin cuenta.</p>'):''}<div class="grid account-grid">${registerFirst?register+login:login+register}</div>`);
+ const loginForm=$('#login'),regForm=$('#register');
+ attachAuthCaptcha(loginForm);attachAuthCaptcha(regForm);
+ bindForm('#login',async(d,f)=>{
+  const body={email:String(d.get('email')||'').trim(),password:String(d.get('password')||'')};
+  const s=await protectedAuth(f,body,b=>api('/auth/v1/token?grant_type=password',{method:'POST',body:b,auth:false}));
+  if(!f.isConnected)return;saveSession(s);location.hash='universo';
+ });
+ action('#reset',async()=>{
+  const email=$('#email').value.trim();if(!$('#email').checkValidity()||!email)throw Error(tr('Escribí tu correo primero.'));
+  await protectedAuth(loginForm,{email},b=>api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:b,auth:false}));
+  if(loginForm.isConnected)notice('Si la cuenta existe, recibirás un correo.');
+ });
+ bindForm('#register',async(d,f)=>{
+  const status=f.querySelector('#registration-status'),payload=registrationPayload(d);
+  status.textContent=tr('Enviando solicitud de registro…');
+  try{
+   const r=await protectedAuth(f,payload,b=>api('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:b,auth:false}));
+   if(!f.isConnected)return;
+   if(r?.access_token){status.textContent=tr('La confirmación de correo no está activada. Contactá al administrador.');return;}
+   f.reset();status.textContent=tr('Si el registro está disponible para este correo, recibirás un enlace de confirmación. Revisá también el correo no deseado.');
+  }catch(e){if(f.isConnected){const captcha=authCaptchaStates.get(f);status.textContent=(!captcha?.token&&e.message===tr('Completá la verificación de seguridad.'))?e.message:tr('No se pudo completar el registro. Revisá los datos o intentá más tarde.');}}
+ });
+}
 function recovery(){set(localizeMarkup('<h1>Nueva contraseña</h1><form id="recover" class="card"><label>Contraseña nueva<input name="password" type="password" minlength="12" required></label><button type="submit">Guardar contraseña</button></form>'));bindForm('#recover',async d=>{await api('/auth/v1/user',{method:'PUT',body:Object.fromEntries(d)});notice('Contraseña actualizada');location.hash='universo'})}
 const uid=()=>session.user.id;
 async function editProfile(){let [p]=await rest('profiles','?id=eq.'+uid()+'&select=*');p=p||{};let draft=JSON.parse(sessionStorage.getItem('humans-draft')||'null');set(`<a class="button" href="#universo">${E(tr("← Volver a mi espacio"))}</a><h1>${E(tr("Editar mi espacio"))}</h1><div class="grid"><section class="card"><form id="profile"><label>${E(tr("Nombre o alias"))}<input name="name" required maxlength="60" value="${E(p.name)}"></label><label>${E(tr("País (opcional)"))}${countrySelect(p.country_code)}</label><label>${E(tr("Ciudad (opcional)"))}<input name="city" maxlength="80" value="${E(p.city)}"></label><label>${E(tr("Mi frase"))}<textarea name="bio" maxlength="500">${E(p.bio)}</textarea></label><label>${E(tr("Mi música (enlace HTTPS)"))}<input name="song" type="url" value="${E(p.song)}"></label><label>${E(tr("Mi imagen de fondo (JPG/PNG/WebP, máx. 3 MB)"))}<input name="cover" type="file" accept="image/jpeg,image/png,image/webp"></label><label>${E(tr("Mis afinidades públicas"))}</label>${choice(draft||p.affinities||[])}<label><input name="visible" type="checkbox" ${p.visible?'checked':''}> ${E(tr("Quiero aparecer en Explorar"))}</label><div class="actions"><button type="submit" class="primary">${E(tr("Guardar mi espacio"))}</button></div></form></section><section class="card center">${p.cover?`<img class="cover" alt="Imagen de mi espacio" data-cover="${E(p.cover)}">`:''}${flower(draft||p.affinities||[])}<button id="delete">${E(tr("Eliminar mi cuenta"))}</button></section></div>`);if(p.cover)void showCover(p.cover);const coverField=$('#profile input[name="cover"]');let prepared=null,selectedFile=null,previewVersion=0;const preview=document.createElement('div');preview.setAttribute('aria-live','polite');coverField.parentElement.after(preview);coverField.addEventListener('change',async()=>{const version=++previewVersion;prepared=null;selectedFile=coverField.files[0]||null;if(coverPreviewUrl){URL.revokeObjectURL(coverPreviewUrl);coverPreviewUrl=null}preview.replaceChildren();if(!selectedFile)return;try{const file=selectedFile;preview.textContent='Preparando imagen…';const blob=await prepareCover(file);if(version!==previewVersion||!preview.isConnected)return;coverPreviewUrl=URL.createObjectURL(blob);const image=new Image();image.className='cover';image.alt='Vista previa de la imagen que se guardará';image.src=coverPreviewUrl;await image.decode();if(version!==previewVersion||!preview.isConnected)return;prepared=blob;const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.id='cover-confirm';label.append(check,document.createTextNode(' La vista previa es correcta'));preview.replaceChildren(image,label)}catch(e){if(version===previewVersion&&preview.isConnected){preview.textContent=e.message;notice(e.message)}}});bindForm('#profile',async d=>{let a=d.getAll('affinity');if(a.length>8)throw Error('Elegí hasta ocho afinidades.');let song=String(d.get('song'));if(song&&!safeUrl(song))throw Error('El enlace debe ser HTTPS.');let cover=p.cover||null,file=d.get('cover');if(file?.size){if(!prepared||!$('#cover-confirm')?.checked)throw Error('Revisá la vista previa y marcá que es correcta antes de guardar.');cover=await uploadCover(prepared)}await rest('profiles','?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:uid(),name:d.get('name').trim(),city:d.get('city').trim(),country_code:d.get('country_code')||null,bio:d.get('bio'),song,affinities:a,visible:d.has('visible'),cover}});sessionStorage.removeItem('humans-draft');notice('Espacio guardado');location.hash='universo'});action('#delete',async()=>{if(!confirm('¿Eliminar definitivamente tu cuenta y datos asociados?'))return;await deleteAccountMedia();await api('/storage/v1/object/covers',{method:'DELETE',body:{prefixes:[uid()+'/cover.jpg']}});await rpc('delete_my_account',{});saveSession(null);location.hash='inicio';notice('Cuenta eliminada')})}
@@ -181,7 +289,7 @@ async function refreshCommentAlerts(){const me=session?.user?.id;if(!me){clearCo
 function showCommentAlerts(){if(!session?.user?.id)return;const me=uid(),rows=[...commentAlertRows];const d=quickDialog(tr('Avisos de comentarios'),`${rows.map(r=>`<p><strong>${E(r.author_name)}</strong> ${E(tr("comentó una publicación tuya."))}<br><small>${E(new Date(r.created_at).toLocaleString(currentLanguage))}</small></p>`).join('')||localizeMarkup('<p>No hay comentarios nuevos.</p>')}<div class="actions"><button type="button" data-close>${E(tr("Cerrar"))}</button>${rows.length?localizeMarkup('<button type="button" data-read>Marcar como leídos</button><button type="button" data-visit class="primary">Ir a mi espacio</button>'):''}</div><p role="status"></p>`);d.querySelector('[data-close]').onclick=()=>d.close();const visit=d.querySelector('[data-visit]');if(visit)visit.onclick=()=>{d.close();if(location.hash==='#universo'){document.querySelector('#home-posts')?.scrollIntoView({behavior:'auto'})}else location.hash='universo'};const read=d.querySelector('[data-read]');if(read)read.onclick=async()=>{read.disabled=true;try{if(!await ensure()||uid()!==me)throw Error(tr('Sesión vencida'));await rpc('human_comment_seen',{comment_ids:rows.map(r=>String(r.id))});d.close();void refreshCommentAlerts()}catch(e){d.querySelector('[role=status]').textContent=e.message;read.disabled=false}}}
 setInterval(()=>void refreshCommentAlerts(),15000);
 
-async function route(){window.scrollTo(0,0);const g=++generation;clearInterval(chatTimer);app.onclick=null;let r=location.hash.slice(1)||'inicio';try{if((['universo','editar','explorar','chat','comunidad'].includes(r)||r.startsWith('visitar/'))&&!await ensure()){if(g===generation)account();return}if(g!==generation)return;if(session){void identifyHuman(g);startAlerts();}void refreshCommentAlerts();if(r.startsWith('visitar/')){await profile(r.slice(8));return}let f={inicio:home,huella,cuenta:account,recuperar:recovery,universo:profile,editar:editProfile,explorar:explore,chat,comunidad:community,manifiesto:manifesto,privacidad:privacy}[r]||home;await f();if(g===generation)window.scrollTo(0,0);paintAlerts()}catch(e){if(g===generation)set(`<div class="card"><h2>${E(tr("No pudimos cargar esta sección"))}</h2><p>${E(e.message)}</p><a href="#inicio">${E(tr("Volver al inicio"))}</a></div>`)}}
+async function route(){window.scrollTo(0,0);const g=++generation;clearInterval(chatTimer);app.onclick=null;let r=location.hash.slice(1)||'inicio';try{if((['universo','editar','explorar','chat','comunidad'].includes(r)||r.startsWith('visitar/'))&&!await ensure()){if(g===generation)account();return}if(g!==generation)return;if(session){void identifyHuman(g);startAlerts();}void refreshCommentAlerts();if(r.startsWith('visitar/')){await profile(r.slice(8));return}let f={inicio:home,huella,cuenta:account,registro:()=>account(true),recuperar:recovery,universo:profile,editar:editProfile,explorar:explore,chat,comunidad:community,manifiesto:manifesto,privacidad:privacy}[r]||home;await f();if(g===generation)window.scrollTo(0,0);paintAlerts()}catch(e){if(g===generation)set(`<div class="card"><h2>${E(tr("No pudimos cargar esta sección"))}</h2><p>${E(e.message)}</p><a href="#inicio">${E(tr("Volver al inicio"))}</a></div>`)}}
 $('#session').onclick=async()=>{if(session){try{await api('/auth/v1/logout',{method:'POST'})}catch{}saveSession(null);location.hash='inicio';route()}else location.hash='cuenta'};addEventListener('hashchange',route);document.querySelectorAll('nav a').forEach(a=>{const names={'#chat':'Chat','#comunidad':'Comunidades','#universo':'Mi espacio'};if(names[a.getAttribute('href')])a.textContent=tr(names[a.getAttribute('href')]);});
 (async()=>{try{let h=new URLSearchParams(location.hash.slice(1));if(h.has('access_token')&&ready){let s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:Date.now()/1000+Number(h.get('expires_in')||3600)};saveSession(s);s.user=await api('/auth/v1/user');saveSession(s);history.replaceState(null,'',location.pathname+(h.get('type')==='recovery'?'#recuperar':'#universo'))}else{let saved=JSON.parse(localStorage.getItem('humans-session')||'null');if(saved&&ready){saveSession(saved);await ensure()}}}catch{saveSession(null)}route()})();
 // Original ambient motif; user gesture required.

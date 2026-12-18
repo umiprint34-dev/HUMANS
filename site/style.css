@@ -442,3 +442,9 @@ body.landing-page header nav{flex:1}body.landing-page main{padding-top:28px}
 .country-edit-link{display:block;font-size:.85rem}
 .home-chat .chat-request-actions button{flex:1 1 85px;overflow-wrap:anywhere}
 .home-chat .chat-blocked-list button{width:100%}
+
+/* Registro beta */
+.register-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px}.register-check input[type=checkbox]{width:auto;flex:0 0 auto;margin-top:.4em}.register-check span{font-size:.9rem}.account-grid{align-items:start}#registration-status{overflow-wrap:anywhere}#register small{color:var(--muted)}
+
+/* Auth safety widgets */
+.auth-captcha{display:grid;gap:5px;max-width:100%;min-width:0;margin:14px 0 8px}.captcha-mount{min-width:0;max-width:100%}.auth-captcha small{font-size:.8rem}.auth-captcha .captcha-retry{justify-self:start;font-size:.85rem}.auth-captcha [hidden]{display:none!important}
